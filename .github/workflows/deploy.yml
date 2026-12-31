@@ -33,13 +33,12 @@ jobs:
       - name: Prepare public/index.php paths for split hosting layout
         run: |
         	php -r '
-            	$file = "public/index.php";
-                $code = file_get_contents($file);
-                $code = str_replace("../vendor/autoload.php", "../bantuan-desa/vendor/autoload.php", $code);
-                $code = str_replace("../bootstrap/app.php", "../bantuan-desa/bootstrap/app.php", $code);
-                file_put_contents($file, $code);
-              ' 
-             
+            $file = "public/index.php";
+            $code = file_get_contents($file);
+            $code = str_replace("../vendor/autoload.php", "../bantuan-desa/vendor/autoload.php", $code);
+            $code = str_replace("../bootstrap/app.php", "../bantuan-desa/bootstrap/app.php", $code);
+            file_put_contents($file, $code);
+          ' 
 
       - name: Upload via lftp
         env:

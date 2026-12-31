@@ -20,7 +20,12 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-      - name: Setup Node & build assets
+      - name: Setup Node.js 
+        uses: actions/setup-node@v4 
+        with:
+          node-version: '24' 
+      
+      - name: Build assets
       	run: |
         	npm ci
             npm run build

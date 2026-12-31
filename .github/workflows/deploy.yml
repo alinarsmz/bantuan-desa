@@ -55,14 +55,16 @@ jobs:
           set ftp:ssl-allow false
           set ftp:passive-mode true
           set ftp:fix-pasv-address true
-          set net:max-retries 5
+          set net:max-retries 2
           set net:reconnect-interval-base 3
-          set net:timeout 30
+          set net:timeout 15
           mkdir -p bantuan-desa
           mkdir -p public_html
           mirror -R --parallel=1 --only-newer --verbose \
             --exclude ^\.git \
             --exclude ^\.github \
+            --exclude ^node_modules/ \
+            --exclude ^vendor/ \
             --exclude ^public/ \
             --exclude ^tests/ \
             --exclude ^build/ \

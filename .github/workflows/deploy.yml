@@ -1,7 +1,8 @@
-name: CI -> Deploy to My website Bantuan Desa in shared hosting
+name: "CI -> Deploy to My website Bantuan Desa in shared hosting"
+
 on:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build-and-deploy:
@@ -14,31 +15,31 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: intl, mbstring, pdo_myql, bcmatch, tokenizer, xml, ctype, fileinfo
+          extensions: intl, mbstring, pdo_mysql, bcmatch, tokenizer, xml, ctype, fileinfo
           tools: composer:v2
 
       - name: Install PHP dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-      - name: Setup Node.js 
-        uses: actions/setup-node@v4 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          node-version: '24' 
-      
+          node-version: '24'
+
       - name: Build assets
         run: |
           npm ci
           npm run build
-      
+
       - name: Prepare public/index.php paths for split hosting layout
         run: |
-        	php -r '
+          php -r '
             $file = "public/index.php";
             $code = file_get_contents($file);
             $code = str_replace("../vendor/autoload.php", "../bantuan-desa/vendor/autoload.php", $code);
             $code = str_replace("../bootstrap/app.php", "../bantuan-desa/bootstrap/app.php", $code);
             file_put_contents($file, $code);
-          ' 
+          '
 
       - name: Upload via lftp
         env:
@@ -57,7 +58,7 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 3
           set net:timeout 30
-          mkdir -p audit_news
+          mkdir -p bantuan-desa
           mkdir -p public_html
           mirror -R --parallel=1 --only-newer --verbose \
             --exclude ^\.git \
@@ -72,8 +73,8 @@ jobs:
             --exclude \.md$ \
             --exclude \.txt$ \
             --exclude ^phpunit\.dist\.xml$ \
-            --exclude ^env$ \
-            ./ ./audit_news
+            --exclude ^\.env$ \
+            ./ ./bantuan-desa
           mirror -R --parallel=1 --only-newer --verbose \
             ./public ./public_html
           bye

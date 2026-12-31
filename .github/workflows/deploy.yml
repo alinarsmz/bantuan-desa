@@ -26,12 +26,12 @@ jobs:
           node-version: '24' 
       
       - name: Build assets
-      	run: |
-        	npm ci
-            npm run build
+        run: |
+          npm ci
+          npm run build
       
       - name: Prepare public/index.php paths for split hosting layout
-      	run: |
+        run: |
         	php -r '
             	$file = "public/index.php";
                 $code = file_get_contents($file);
